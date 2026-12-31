@@ -6,7 +6,7 @@ func TestParseConfigValid(t *testing.T) {
 	args := []string{"8080", "./data", "2", "1048576", "30", "15", "60", "3", "4", "100"}
 	cfg, err := ParseConfig(args)
 	if err != nil {
-		t.Fatal("ParseConfig unexpected error: %v", err)
+		t.Fatalf("ParseConfig unexpected error: %v", err)
 	}
 	if cfg.Port != 8080 || cfg.DataDir != "./data" || cfg.R != 2 || cfg.B != 1048576 {
 		t.Errorf("unexpected parsed config: %+v", cfg)
